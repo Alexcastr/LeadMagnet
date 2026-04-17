@@ -1,6 +1,6 @@
 import type { Lead, LeadFormData } from "@/types"
 
-const BASE_URL = "http://localhost:3001"
+const BASE_URL = ""
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE_URL}${path}`, {
@@ -12,18 +12,18 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>
 }
 
-export const getLeads = (): Promise<Lead[]> => request("/leads")
+export const getLeads = (): Promise<Lead[]> => request("/api/leads")
 
-export const getLeadById = (id: string): Promise<Lead> => request(`/leads/${id}`)
+export const getLeadById = (id: string): Promise<Lead> => request(`/api/leads/${id}`)
 
 export const createLead = (data: LeadFormData): Promise<Lead> =>
-  request("/leads", {
+  request("/api/leads", {
     method: "POST",
-    body: JSON.stringify({ ...data, fecha_creacion: new Date().toISOString() }),
+    body: JSON.stringify(data),
   })
 
 export const updateLead = (id: string, data: LeadFormData): Promise<Lead> =>
-  request(`/leads/${id}`, { method: "PUT", body: JSON.stringify(data) })
+  request(`/api/leads/${id}`, { method: "PUT", body: JSON.stringify(data) })
 
 export const deleteLead = (id: string): Promise<void> =>
-  request(`/leads/${id}`, { method: "DELETE" })
+  request(`/api/leads/${id}`, { method: "DELETE" })
