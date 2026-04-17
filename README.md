@@ -26,6 +26,45 @@ bun install
 - json-server: backend mock rapido para pruebas de frontend sin montar API real.
 - Vitest + Testing Library: pruebas unitarias e integracion de componentes.
 
+## Funcionalidades del proyecto
+
+### 1) Dashboard
+- Visualizacion de metricas clave de leads (total, promedio de presupuesto, variacion semanal y fuente principal).
+- Graficos de distribucion por fuente y evolucion de leads en el tiempo.
+- Seccion de leads recientes con acceso rapido al modulo completo.
+- Bloque de pulso del funnel para detectar concentracion y riesgo por canal.
+
+### 2) Gestion de Leads (CRUD)
+- Listado tabular de leads con acciones rapidas (ver, editar, eliminar, email, llamada).
+- Creacion y edicion de leads mediante formularios validados con Zod.
+- Confirmacion antes de eliminar para evitar acciones accidentales.
+- Vista de detalle por lead con informacion completa y acciones contextuales.
+
+### 3) Filtros, busqueda y paginacion
+- Busqueda por texto con debounce.
+- Filtros por fuente y rango de fechas.
+- Ordenamiento por fecha (recientes/antiguos).
+- Paginacion configurable para navegar grandes volumentes de datos.
+- Persistencia de filtros con Zustand + LocalStorage para mantener contexto entre recargas.
+
+### 4) Resumen Inteligente con IA
+- Generacion de analisis automatico sobre los leads cargados.
+- Alternancia de proveedor IA entre Groq y Cerebras.
+- Modos de salida: Ejecutivo, Comercial y Operativo.
+- Filtro por fuente antes de generar el resumen.
+- Opcion de copiar resultado y render markdown para lectura clara.
+
+### 5) UX, accesibilidad y estado de carga
+- Interfaz responsive (mobile, tablet y desktop).
+- Theme claro/oscuro.
+- Skeleton loaders para mejorar percepcion de rendimiento.
+- Estados vacios y estados de error con feedback claro para el usuario.
+
+### 6) Calidad y entrega continua
+- Suite de tests unitarios e integracion de componentes.
+- Linting con ESLint.
+- CI con GitHub Actions para ejecutar lint y tests en PRs y en main.
+
 ## Como correr el proyecto
 
 ### 1) Frontend (Next.js)
