@@ -183,8 +183,8 @@ export function LeadTable({
         <div>
           <p className="font-medium">Error al cargar los leads</p>
           <p className="text-sm text-muted-foreground mt-1">
-            Asegúrate de que el servidor esté corriendo con{" "}
-            <code className="bg-muted px-1 rounded text-xs">bun run dev:all</code>
+            Asegúrate de que el JSON server este corriendo con
+            <code className="bg-muted px-1 rounded text-xs">npx json-server --watch db.json --port 3001</code>
           </p>
         </div>
         <Button variant="outline" onClick={refetch}>Reintentar</Button>
